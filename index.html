@@ -29,7 +29,6 @@
             height: 100vh;
         }
 
-        /* Container for the mobile screen view */
         .viewport {
             width: 100%;
             max-width: 480px;
@@ -45,7 +44,6 @@
         h1 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
         .subtitle { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: #8F867E; }
 
-        /* The canvas where the bouquet 'exists' */
         .garden {
             flex-grow: 1;
             position: relative;
@@ -54,7 +52,6 @@
             align-items: center;
         }
 
-        /* Central Bouquet Holder */
         .bouquet-base {
             width: 12px; height: 180px;
             background: #D9D1C9;
@@ -63,67 +60,59 @@
             transform: rotate(-5deg);
         }
 
-        /* Base element for all tap targets */
+        /* Flower Stem / Tap Target */
         .flower-stem {
             position: absolute;
             cursor: pointer;
+            width: 50px;
+            height: 50px;
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: transform 0.3s ease;
-        }
-
-        .flower-stem:active { transform: scale(1.1); }
-
-        /* The invisible tap target (the 'hit area') */
-        .tap-target {
-            width: 60px; height: 60px;
-            position: absolute;
             border-radius: 50%;
-            /* background: rgba(0,0,0,0.05); /* Debugging: uncomment to see targets */
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            z-index: 5;
         }
 
-        /* Minimal visual element (pre-tap) */
+        .flower-stem:hover {
+            transform: scale(1.25);
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
         .dot {
-            width: 10px; height: 10px;
             border-radius: 50%;
+            pointer-events: none;
             transition: all 0.3s ease;
         }
 
-        /* Visual styling for pre-tap elements */
-        .dot-pink { background-color: var(--accent-pink); }
-        .dot-blue { background-color: var(--accent-blue); width: 8px; height: 8px;}
-        .dot-green { background-color: var(--accent-green); border-radius: 2px; transform: rotate(45deg);}
-        .dot-purple { background-color: var(--accent-purple); width: 14px; height: 4px; border-radius: 2px; }
-        .dot-gold { background-color: var(--accent-gold); width: 6px; height: 12px; border-radius: 3px; }
+        .dot-pink { background-color: var(--accent-pink); width: 14px; height: 14px; }
+        .dot-blue { background-color: var(--accent-blue); width: 12px; height: 12px; }
+        .dot-green { background-color: var(--accent-green); width: 14px; height: 14px; border-radius: 3px; transform: rotate(45deg); }
+        .dot-purple { background-color: var(--accent-purple); width: 18px; height: 8px; border-radius: 4px; }
+        .dot-gold { background-color: var(--accent-gold); width: 10px; height: 16px; border-radius: 4px; }
 
-        /* Positioning the stems relative to the bouquet base */
-        #f1 { top: -40px; left: -20px; } /* Rose */
-        #f2 { top: 20px; left: -55px; } /* Forget-Me-Not */
-        #f3 { top: 70px; left: 40px; } /* Fern */
-        #f4 { top: -20px; right: -50px; } /* Lavender */
-        #f5 { top: 110px; left: -30px; } /* Jasmine */
-        #f6 { top: 150px; left: 10px; } /* Your Note */
+        /* Flower Positions */
+        #f1 { top: -35px; left: -25px; } 
+        #f2 { top: 20px; left: -60px; } 
+        #f3 { top: 65px; left: 35px; } 
+        #f4 { top: -25px; right: -55px; } 
+        #f5 { top: 110px; left: -35px; } 
+        #f6 { top: 140px; left: 10px; } 
 
-        /* Animation class for post-tap */
-        .flower-stem.active .dot {
-            transform: scale(3) rotate(0deg);
-            opacity: 0.1;
-        }
-
-        /* Quote display area */
+        /* Quote overlay */
         .quote-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(252, 250, 250, 0.95);
+            background: rgba(252, 250, 250, 0.96);
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 3rem;
+            padding: 2.5rem;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-            z-index: 10;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 100;
+            cursor: pointer;
         }
 
         .quote-overlay.visible {
@@ -133,32 +122,35 @@
 
         .quote-container {
             text-align: center;
-            font-family: 'Playfair Display', serif;
-            font-size: 1.2rem;
-            line-height: 1.6;
-            color: var(--text-main);
+            max-width: 400px;
         }
 
-        .quote-text { margin-bottom: 1.5rem; }
+        .quote-text { 
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            margin-bottom: 1.2rem; 
+        }
+
         .quote-source {
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 0.8rem;
             font-weight: 500;
             text-transform: uppercase;
             letter-spacing: 0.1em;
-            color: var(--text-main);
-            opacity: 0.7;
+            color: #8F867E;
         }
 
         .close-hint {
-            margin-top: 2rem;
+            margin-top: 2.5rem;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.8rem;
-            color: #8F867E;
-            opacity: 0.6;
+            font-size: 0.75rem;
+            color: #B0A8A0;
+            letter-spacing: 0.05em;
         }
 
-        footer { text-align: center; margin-top: auto; padding-top: 1rem;}
+        footer { text-align: center; margin-top: auto; }
         .interaction-hint { font-size: 0.8rem; color: #8F867E; }
 
     </style>
@@ -173,30 +165,23 @@
 
         <main class="garden">
             <div class="bouquet-base">
-                <!-- Tap targets / visual flowers -->
                 <div class="flower-stem" id="f1" data-quote="f1-q">
-                    <div class="tap-target"></div>
                     <div class="dot dot-pink"></div>
                 </div>
                 <div class="flower-stem" id="f2" data-quote="f2-q">
-                    <div class="tap-target"></div>
                     <div class="dot dot-blue"></div>
                 </div>
                 <div class="flower-stem" id="f3" data-quote="f3-q">
-                    <div class="tap-target"></div>
                     <div class="dot dot-green"></div>
                 </div>
                 <div class="flower-stem" id="f4" data-quote="f4-q">
-                    <div class="tap-target"></div>
                     <div class="dot dot-purple"></div>
                 </div>
                 <div class="flower-stem" id="f5" data-quote="f5-q">
-                    <div class="tap-target"></div>
                     <div class="dot dot-gold"></div>
                 </div>
                 <div class="flower-stem" id="f6" data-quote="f6-q">
-                    <div class="tap-target"></div>
-                    <div class="dot dot-pink" style="opacity: 0.4;"></div>
+                    <div class="dot dot-pink" style="opacity: 0.5;"></div>
                 </div>
             </div>
         </main>
@@ -206,17 +191,15 @@
         </footer>
     </div>
 
-    <!-- The overlay for quotes -->
     <div class="quote-overlay" id="overlay">
         <div class="quote-container">
             <p class="quote-text" id="active-quote-text"></p>
             <p class="quote-source" id="active-quote-source"></p>
-            <p class="close-hint">(Tap to return)</p>
+            <p class="close-hint">(Tap anywhere to return)</p>
         </div>
     </div>
 
     <script>
-        // Store the quotes and sources separately for clean organization
         const quotesData = {
             'f1-q': {
                 text: '“Whatever our souls are made of, his and mine are the same.”',
@@ -239,8 +222,8 @@
                 source: '— Charlotte Brontë, Jane Eyre'
             },
             'f6-q': {
-                text: 'I built this instead of a text message because I value you too much to just send standard words. I am truly sorry I hurt your feelings.',
-                source: '— A final thought'
+                text: 'I built this instead of a standard text because I value you too much to send something low effort. I am genuinely sorry for hurting your feelings.',
+                source: '— A personal note'
             }
         };
 
@@ -249,35 +232,23 @@
         const activeQuoteSource = document.getElementById('active-quote-source');
         const flowerStems = document.querySelectorAll('.flower-stem');
 
-        // Function to show a quote
-        function showQuote(quoteId, clickedStem) {
-            const data = quotesData[quoteId];
-            if (!data) return;
-
-            activeQuoteText.textContent = data.text;
-            activeQuoteSource.textContent = data.source;
-            overlay.classList.add('visible');
-
-            // Add 'active' state to the clicked stem (visual confirmation)
-            clickedStem.classList.add('active');
-        }
-
-        // Close the overlay when it's tapped
-        overlay.addEventListener('click', () => {
-            overlay.classList.remove('visible');
-            // Remove 'active' class from all stems so they can be clicked again
-            flowerStems.forEach(stem => stem.classList.remove('active'));
-        });
-
-        // Add click events to all flower stems
         flowerStems.forEach(stem => {
             stem.addEventListener('click', (e) => {
+                e.stopPropagation();
                 const quoteId = stem.getAttribute('data-quote');
-                showQuote(quoteId, stem);
-                e.stopPropagation(); // Prevents clicks on stems from immediately closing the overlay
+                const data = quotesData[quoteId];
+                
+                if (data) {
+                    activeQuoteText.textContent = data.text;
+                    activeQuoteSource.textContent = data.source;
+                    overlay.classList.add('visible');
+                }
             });
         });
-    }
+
+        overlay.addEventListener('click', () => {
+            overlay.classList.remove('visible');
+        });
     </script>
 </body>
 </html>
