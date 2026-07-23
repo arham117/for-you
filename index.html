@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Curated Bouquet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FCFAFA;
+            --text-main: #3C3733;
+            --accent-pink: #EDC6C6;
+            --accent-blue: #D0E4EA;
+            --accent-green: #CBDAC9;
+            --accent-purple: #E0DAEA;
+            --accent-gold: #E5D5C0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Container for the mobile screen view */
+        .viewport {
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2.5rem 2rem;
+            position: relative;
+        }
+
+        header { text-align: center; margin-bottom: 2rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+        .subtitle { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: #8F867E; }
+
+        /* The canvas where the bouquet 'exists' */
+        .garden {
+            flex-grow: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Central Bouquet Holder */
+        .bouquet-base {
+            width: 12px; height: 180px;
+            background: #D9D1C9;
+            border-radius: 6px;
+            position: relative;
+            transform: rotate(-5deg);
+        }
+
+        /* Base element for all tap targets */
+        .flower-stem {
+            position: absolute;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .flower-stem:active { transform: scale(1.1); }
+
+        /* The invisible tap target (the 'hit area') */
+        .tap-target {
+            width: 60px; height: 60px;
+            position: absolute;
+            border-radius: 50%;
+            /* background: rgba(0,0,0,0.05); /* Debugging: uncomment to see targets */
+        }
+
+        /* Minimal visual element (pre-tap) */
+        .dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        /* Visual styling for pre-tap elements */
+        .dot-pink { background-color: var(--accent-pink); }
+        .dot-blue { background-color: var(--accent-blue); width: 8px; height: 8px;}
+        .dot-green { background-color: var(--accent-green); border-radius: 2px; transform: rotate(45deg);}
+        .dot-purple { background-color: var(--accent-purple); width: 14px; height: 4px; border-radius: 2px; }
+        .dot-gold { background-color: var(--accent-gold); width: 6px; height: 12px; border-radius: 3px; }
+
+        /* Positioning the stems relative to the bouquet base */
+        #f1 { top: -40px; left: -20px; } /* Rose */
+        #f2 { top: 20px; left: -55px; } /* Forget-Me-Not */
+        #f3 { top: 70px; left: 40px; } /* Fern */
+        #f4 { top: -20px; right: -50px; } /* Lavender */
+        #f5 { top: 110px; left: -30px; } /* Jasmine */
+        #f6 { top: 150px; left: 10px; } /* Your Note */
+
+        /* Animation class for post-tap */
+        .flower-stem.active .dot {
+            transform: scale(3) rotate(0deg);
+            opacity: 0.1;
+        }
+
+        /* Quote display area */
+        .quote-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(252, 250, 250, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            z-index: 10;
+        }
+
+        .quote-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .quote-container {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        .quote-text { margin-bottom: 1.5rem; }
+        .quote-source {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-main);
+            opacity: 0.7;
+        }
+
+        .close-hint {
+            margin-top: 2rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.8rem;
+            color: #8F867E;
+            opacity: 0.6;
+        }
+
+        footer { text-align: center; margin-top: auto; padding-top: 1rem;}
+        .interaction-hint { font-size: 0.8rem; color: #8F867E; }
+
+    </style>
+</head>
+<body>
+
+    <div class="viewport">
+        <header>
+            <h1>A Curation</h1>
+            <div class="subtitle">TAP THE GATHERED THOUGHTS</div>
+        </header>
+
+        <main class="garden">
+            <div class="bouquet-base">
+                <!-- Tap targets / visual flowers -->
+                <div class="flower-stem" id="f1" data-quote="f1-q">
+                    <div class="tap-target"></div>
+                    <div class="dot dot-pink"></div>
+                </div>
+                <div class="flower-stem" id="f2" data-quote="f2-q">
+                    <div class="tap-target"></div>
+                    <div class="dot dot-blue"></div>
+                </div>
+                <div class="flower-stem" id="f3" data-quote="f3-q">
+                    <div class="tap-target"></div>
+                    <div class="dot dot-green"></div>
+                </div>
+                <div class="flower-stem" id="f4" data-quote="f4-q">
+                    <div class="tap-target"></div>
+                    <div class="dot dot-purple"></div>
+                </div>
+                <div class="flower-stem" id="f5" data-quote="f5-q">
+                    <div class="tap-target"></div>
+                    <div class="dot dot-gold"></div>
+                </div>
+                <div class="flower-stem" id="f6" data-quote="f6-q">
+                    <div class="tap-target"></div>
+                    <div class="dot dot-pink" style="opacity: 0.4;"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p class="interaction-hint">Each point is a passage.</p>
+        </footer>
+    </div>
+
+    <!-- The overlay for quotes -->
+    <div class="quote-overlay" id="overlay">
+        <div class="quote-container">
+            <p class="quote-text" id="active-quote-text"></p>
+            <p class="quote-source" id="active-quote-source"></p>
+            <p class="close-hint">(Tap to return)</p>
+        </div>
+    </div>
+
+    <script>
+        // Store the quotes and sources separately for clean organization
+        const quotesData = {
+            'f1-q': {
+                text: '“Whatever our souls are made of, his and mine are the same.”',
+                source: '— Emily Brontë, Wuthering Heights'
+            },
+            'f2-q': {
+                text: '“I have for the first time found what I can truly love–I have found you.”',
+                source: '— Charlotte Brontë, Jane Eyre'
+            },
+            'f3-q': {
+                text: '“It is a narrow mind which cannot look at a subject from various points of view.”',
+                source: '— George Eliot, Middlemarch'
+            },
+            'f4-q': {
+                text: '“The time to be happy is now.”',
+                source: '— Walt Whitman, Leaves of Grass'
+            },
+            'f5-q': {
+                text: '“I would always rather be happy than dignified.”',
+                source: '— Charlotte Brontë, Jane Eyre'
+            },
+            'f6-q': {
+                text: 'I built this instead of a text message because I value you too much to just send standard words. I am truly sorry I hurt your feelings.',
+                source: '— A final thought'
+            }
+        };
+
+        const overlay = document.getElementById('overlay');
+        const activeQuoteText = document.getElementById('active-quote-text');
+        const activeQuoteSource = document.getElementById('active-quote-source');
+        const flowerStems = document.querySelectorAll('.flower-stem');
+
+        // Function to show a quote
+        function showQuote(quoteId, clickedStem) {
+            const data = quotesData[quoteId];
+            if (!data) return;
+
+            activeQuoteText.textContent = data.text;
+            activeQuoteSource.textContent = data.source;
+            overlay.classList.add('visible');
+
+            // Add 'active' state to the clicked stem (visual confirmation)
+            clickedStem.classList.add('active');
+        }
+
+        // Close the overlay when it's tapped
+        overlay.addEventListener('click', () => {
+            overlay.classList.remove('visible');
+            // Remove 'active' class from all stems so they can be clicked again
+            flowerStems.forEach(stem => stem.classList.remove('active'));
+        });
+
+        // Add click events to all flower stems
+        flowerStems.forEach(stem => {
+            stem.addEventListener('click', (e) => {
+                const quoteId = stem.getAttribute('data-quote');
+                showQuote(quoteId, stem);
+                e.stopPropagation(); // Prevents clicks on stems from immediately closing the overlay
+            });
+        });
+    }
+    </script>
+</body>
+</html>
