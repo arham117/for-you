@@ -3,17 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>A Curated Bouquet</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <title>A Literary Arrangement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #FCFAFA;
-            --text-main: #3C3733;
-            --accent-pink: #EDC6C6;
-            --accent-blue: #D0E4EA;
-            --accent-green: #CBDAC9;
-            --accent-purple: #E0DAEA;
-            --accent-gold: #E5D5C0;
+            --bg-color: #FBF9F5;
+            --text-main: #2C2825;
+            --accent-gold: #C2A682;
+            --stem-color: #5A7052;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -36,81 +33,102 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 2.5rem 2rem;
+            padding: 2rem 1.5rem;
             position: relative;
         }
 
-        header { text-align: center; margin-bottom: 2rem; }
-        h1 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
-        .subtitle { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: #8F867E; }
+        header { text-align: center; z-index: 2; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 400; letter-spacing: 0.04em; margin-bottom: 0.4rem; }
+        .subtitle { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: #8C827A; }
 
+        /* Garden Canvas */
         .garden {
             flex-grow: 1;
             position: relative;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-end;
+            padding-bottom: 40px;
         }
 
-        .bouquet-base {
-            width: 12px; height: 180px;
-            background: #D9D1C9;
-            border-radius: 6px;
+        /* Ambient Sway Animation */
+        .bouquet-container {
             position: relative;
-            transform: rotate(-5deg);
+            width: 320px;
+            height: 420px;
+            animation: gentleSway 6s ease-in-out infinite alternate;
+            transform-origin: bottom center;
         }
 
-        /* Flower Stem / Tap Target */
-        .flower-stem {
+        @keyframes gentleSway {
+            0% { transform: rotate(-1.5deg); }
+            100% { transform: rotate(1.5deg); }
+        }
+
+        /* Ribbon Base */
+        .ribbon {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 60px;
+            background: #D8C3B0;
+            border-radius: 4px;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Flower Interactive Elements */
+        .flower {
             position: absolute;
             cursor: pointer;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 50%;
-            transition: transform 0.2s ease, background-color 0.2s ease;
             z-index: 5;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.04));
         }
 
-        .flower-stem:hover {
-            transform: scale(1.25);
-            background-color: rgba(0, 0, 0, 0.03);
+        .flower:active, .flower:hover {
+            transform: scale(1.15) rotate(3deg);
+            z-index: 20;
         }
 
-        .dot {
-            border-radius: 50%;
-            pointer-events: none;
-            transition: all 0.3s ease;
+        .flower svg {
+            width: 100%;
+            height: 100%;
         }
 
-        .dot-pink { background-color: var(--accent-pink); width: 14px; height: 14px; }
-        .dot-blue { background-color: var(--accent-blue); width: 12px; height: 12px; }
-        .dot-green { background-color: var(--accent-green); width: 14px; height: 14px; border-radius: 3px; transform: rotate(45deg); }
-        .dot-purple { background-color: var(--accent-purple); width: 18px; height: 8px; border-radius: 4px; }
-        .dot-gold { background-color: var(--accent-gold); width: 10px; height: 16px; border-radius: 4px; }
+        /* Flower Positions & Sizes */
+        #rose { top: 30px; left: 105px; width: 110px; height: 160px; }
+        #forgetmenot { top: 90px; left: 35px; width: 90px; height: 140px; }
+        #jasmine { top: 75px; right: 35px; width: 95px; height: 150px; }
+        #lavender { top: 20px; right: 80px; width: 70px; height: 170px; }
+        #fern { top: 120px; left: 110px; width: 100px; height: 180px; }
 
-        /* Flower Positions */
-        #f1 { top: -35px; left: -25px; } 
-        #f2 { top: 20px; left: -60px; } 
-        #f3 { top: 65px; left: 35px; } 
-        #f4 { top: -25px; right: -55px; } 
-        #f5 { top: 110px; left: -35px; } 
-        #f6 { top: 140px; left: 10px; } 
+        /* Bloom Animation when tapped */
+        .bloom {
+            animation: bloomEffect 0.6s ease-out forwards;
+        }
 
-        /* Quote overlay */
+        @keyframes bloomEffect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25) rotate(-5deg); }
+            100% { transform: scale(1); }
+        }
+
+        /* Quote Overlay Drawer */
         .quote-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(252, 250, 250, 0.96);
+            background: rgba(251, 249, 245, 0.96);
+            backdrop-filter: blur(5px);
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 2.5rem;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
             z-index: 100;
             cursor: pointer;
         }
@@ -122,75 +140,148 @@
 
         .quote-container {
             text-align: center;
-            max-width: 400px;
+            max-width: 380px;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .quote-text { 
+        @keyframes slideUp {
+            from { transform: translateY(15px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .flower-icon-display {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .quote-text {
             font-family: 'Playfair Display', serif;
             font-size: 1.25rem;
             line-height: 1.6;
             color: var(--text-main);
-            margin-bottom: 1.2rem; 
+            margin-bottom: 1.2rem;
+            font-style: italic;
         }
 
         .quote-source {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: #8F867E;
+            letter-spacing: 0.12em;
+            color: var(--accent-gold);
         }
 
         .close-hint {
             margin-top: 2.5rem;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.75rem;
-            color: #B0A8A0;
-            letter-spacing: 0.05em;
+            font-size: 0.72rem;
+            color: #A09890;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
-        footer { text-align: center; margin-top: auto; }
-        .interaction-hint { font-size: 0.8rem; color: #8F867E; }
-
+        footer { text-align: center; z-index: 2; }
+        .interaction-hint { font-size: 0.78rem; color: #8C827A; letter-spacing: 0.02em; }
     </style>
 </head>
 <body>
 
     <div class="viewport">
         <header>
-            <h1>A Curation</h1>
-            <div class="subtitle">TAP THE GATHERED THOUGHTS</div>
+            <h1>A Living Bouquet</h1>
+            <div class="subtitle">TAP A FLOWER TO UNLABEL A THOUGHT</div>
         </header>
 
         <main class="garden">
-            <div class="bouquet-base">
-                <div class="flower-stem" id="f1" data-quote="f1-q">
-                    <div class="dot dot-pink"></div>
+            <div class="bouquet-container">
+                
+                <!-- Lavender -->
+                <div class="flower" id="lavender" data-flower="lavender">
+                    <svg viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 200 Q48 100 50 20" stroke="#4A6B40" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Lavender buds -->
+                        <circle cx="50" cy="25" r="7" fill="#B19CD9"/>
+                        <circle cx="43" cy="35" r="6" fill="#9C82CB"/>
+                        <circle cx="57" cy="38" r="6" fill="#B19CD9"/>
+                        <circle cx="48" cy="50" r="7" fill="#8A68BF"/>
+                        <circle cx="55" cy="62" r="6" fill="#9C82CB"/>
+                        <circle cx="43" cy="65" r="6" fill="#B19CD9"/>
+                        <circle cx="50" cy="78" r="6" fill="#8A68BF"/>
+                    </svg>
                 </div>
-                <div class="flower-stem" id="f2" data-quote="f2-q">
-                    <div class="dot dot-blue"></div>
+
+                <!-- Rose -->
+                <div class="flower" id="rose" data-flower="rose">
+                    <svg viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M60 180 Q62 110 60 50" stroke="#3B5236" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Leaves -->
+                        <path d="M60 120 C40 115 30 130 35 135 C45 140 58 128 60 120Z" fill="#486343"/>
+                        <path d="M60 100 C80 95 90 110 85 115 C75 120 62 108 60 100Z" fill="#486343"/>
+                        <!-- Rose Petals -->
+                        <circle cx="60" cy="45" r="28" fill="#E8A5A5"/>
+                        <circle cx="54" cy="42" r="20" fill="#DF8A8A"/>
+                        <circle cx="64" cy="46" r="16" fill="#D36B6B"/>
+                        <path d="M52 40 C55 32 65 32 68 40 C65 48 55 48 52 40Z" fill="#B84A4A"/>
+                    </svg>
                 </div>
-                <div class="flower-stem" id="f3" data-quote="f3-q">
-                    <div class="dot dot-green"></div>
+
+                <!-- Forget-Me-Not -->
+                <div class="flower" id="forgetmenot" data-flower="forgetmenot">
+                    <svg viewBox="0 0 100 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 160 Q40 100 50 40" stroke="#4A6B40" stroke-width="3"/>
+                        <!-- Small Blue Flowers -->
+                        <g transform="translate(50, 30)">
+                            <circle cx="-10" cy="0" r="6" fill="#9BB8ED"/><circle cx="10" cy="0" r="6" fill="#9BB8ED"/>
+                            <circle cx="0" cy="-10" r="6" fill="#9BB8ED"/><circle cx="0" cy="10" r="6" fill="#9BB8ED"/>
+                            <circle cx="0" cy="0" r="4" fill="#F4D068"/>
+                        </g>
+                        <g transform="translate(30, 60)">
+                            <circle cx="-8" cy="0" r="5" fill="#82A7E2"/><circle cx="8" cy="0" r="5" fill="#82A7E2"/>
+                            <circle cx="0" cy="-8" r="5" fill="#82A7E2"/><circle cx="0" cy="8" r="5" fill="#82A7E2"/>
+                            <circle cx="0" cy="0" r="3" fill="#F4D068"/>
+                        </g>
+                    </svg>
                 </div>
-                <div class="flower-stem" id="f4" data-quote="f4-q">
-                    <div class="dot dot-purple"></div>
+
+                <!-- Jasmine -->
+                <div class="flower" id="jasmine" data-flower="jasmine">
+                    <svg viewBox="0 0 100 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 160 Q60 90 50 35" stroke="#3B5236" stroke-width="3"/>
+                        <!-- White Petals -->
+                        <g transform="translate(50, 35)">
+                            <ellipse cx="0" cy="-12" rx="6" ry="12" fill="#FFFFFF"/>
+                            <ellipse cx="0" cy="12" rx="6" ry="12" fill="#FFFFFF"/>
+                            <ellipse cx="-12" cy="0" rx="12" ry="6" fill="#FFFFFF"/>
+                            <ellipse cx="12" cy="0" rx="12" ry="6" fill="#FFFFFF"/>
+                            <circle cx="0" cy="0" r="4" fill="#EADCA6"/>
+                        </g>
+                    </svg>
                 </div>
-                <div class="flower-stem" id="f5" data-quote="f5-q">
-                    <div class="dot dot-gold"></div>
+
+                <!-- Fern Leaf -->
+                <div class="flower" id="fern" data-flower="fern">
+                    <svg viewBox="0 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 180 Q30 90 50 10" stroke="#486343" stroke-width="3"/>
+                        <!-- Fern fronds -->
+                        <path d="M50 140 Q20 130 15 125 M50 140 Q80 130 85 125" stroke="#486343" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M48 110 Q15 100 10 95 M48 110 Q80 100 85 95" stroke="#486343" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M49 80 Q20 70 15 65 M49 80 Q75 70 80 65" stroke="#486343" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M50 50 Q25 42 20 38 M50 50 Q70 42 75 38" stroke="#486343" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
                 </div>
-                <div class="flower-stem" id="f6" data-quote="f6-q">
-                    <div class="dot dot-pink" style="opacity: 0.5;"></div>
-                </div>
+
+                <div class="ribbon"></div>
             </div>
         </main>
 
         <footer>
-            <p class="interaction-hint">Each point is a passage.</p>
+            <p class="interaction-hint">Crafted with patience.</p>
         </footer>
     </div>
 
+    <!-- Modal Drawer for Literary Quotes -->
     <div class="quote-overlay" id="overlay">
         <div class="quote-container">
             <p class="quote-text" id="active-quote-text"></p>
@@ -201,43 +292,44 @@
 
     <script>
         const quotesData = {
-            'f1-q': {
+            'rose': {
                 text: '“Whatever our souls are made of, his and mine are the same.”',
                 source: '— Emily Brontë, Wuthering Heights'
             },
-            'f2-q': {
+            'forgetmenot': {
                 text: '“I have for the first time found what I can truly love–I have found you.”',
                 source: '— Charlotte Brontë, Jane Eyre'
             },
-            'f3-q': {
+            'fern': {
                 text: '“It is a narrow mind which cannot look at a subject from various points of view.”',
                 source: '— George Eliot, Middlemarch'
             },
-            'f4-q': {
+            'lavender': {
                 text: '“The time to be happy is now.”',
                 source: '— Walt Whitman, Leaves of Grass'
             },
-            'f5-q': {
-                text: '“I would always rather be happy than dignified.”',
-                source: '— Charlotte Brontë, Jane Eyre'
-            },
-            'f6-q': {
-                text: 'I built this instead of a standard text because I value you too much to send something low effort. I am genuinely sorry for hurting your feelings.',
-                source: '— A personal note'
+            'jasmine': {
+                text: 'I made this piece because standard words in a text didn’t feel like enough effort to show how much I value you. I am deeply sorry for hurting your feelings.',
+                source: '— A note from me'
             }
         };
 
         const overlay = document.getElementById('overlay');
         const activeQuoteText = document.getElementById('active-quote-text');
         const activeQuoteSource = document.getElementById('active-quote-source');
-        const flowerStems = document.querySelectorAll('.flower-stem');
+        const flowers = document.querySelectorAll('.flower');
 
-        flowerStems.forEach(stem => {
-            stem.addEventListener('click', (e) => {
+        flowers.forEach(flower => {
+            flower.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const quoteId = stem.getAttribute('data-quote');
-                const data = quotesData[quoteId];
                 
+                // Trigger tactile bloom animation
+                flower.classList.add('bloom');
+                setTimeout(() => flower.classList.remove('bloom'), 600);
+
+                const flowerType = flower.getAttribute('data-flower');
+                const data = quotesData[flowerType];
+
                 if (data) {
                     activeQuoteText.textContent = data.text;
                     activeQuoteSource.textContent = data.source;
